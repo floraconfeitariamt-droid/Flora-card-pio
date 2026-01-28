@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finalizar Pedido</title>
+    <style>
+        /* Estilos básicos para a página ficar organizada */
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .hidden { display: none; }
+        #vazio { color: red; font-weight: bold; }
+        .btn-whatsapp { 
+            background-color: #25D366; color: white; 
+            padding: 10px 20px; border: none; cursor: pointer; 
+            font-size: 16px; margin-top: 10px; border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Seu Carrinho</h1>
+
+    <div id="msg-vazio" style="display: none;">Seu carrinho está vazio.</div>
+
+    <div id="box-total">
+        <div id="lista-pedidos"></div> <h3>Total: <span id="total">R$ 0,00</span></h3>
+        
+        <button onclick="finalizarPedidoWhatsApp()" class="btn-whatsapp">
+            Finalizar no WhatsApp
+        </button>
+    </div>
+
+    <script>
+        // --- 1. DADOS SIMULADOS ---
+        // (Criei estes dados pois eles não aparecem na foto, mas o código precisa deles para rodar)
+        let pedido = [
+            { name: "Flor Exótica", price: 50.00 },
+            { name: "Vaso de Cerâmica", price: 35.50 }
+        ];
+
+        // --- 2. SELEÇÃO DE ELEMENTOS ---
+        // Precisamos "encontrar" os elementos HTML criados acima
+        const vazio = document.getElementById("msg-vazio");
+        const totalBox = document.getElementById("box-total");
+        const pDiv = document.getElementById("lista-pedidos");
+        const totalSpan = document.getElementById("total");
+
+        // --- 3. SEU CÓDIGO ORIGINAL (Adaptado) ---
+        let total = 0;
+
+        if (pedido.length === 0) {
+            vazio.style.display = "block";
+            totalBox.classList.add("hidden");
+        } else {
+            vazio.style.display = "none";
+            totalBox.classList.remove("hidden");
+
+            // Limpa a lista antes de adicionar
+            pDiv.innerHTML = "";
+
+            pedido.forEach(p => {
+                // Adiciona o item na tela
+                pDiv.innerHTML += `<p>• ${p.name} - R$ ${p.price.toFixed(2).replace(".", ",")}</p>`;
+                total += p.price;
+            });
+
+            // Atualiza o texto do total
+            totalSpan.innerText = "R$ " + total.toFixed(2).replace(".", ",");
+        }
+
+        // --- 4. SUA FUNÇÃO DE WHATSAPP ---
+        function finalizarPedidoWhatsApp() {
+            let msg = "Olá, Flora 🌺%0A%0AGostaria de fazer o pedido:%0A%0A";
+            let totalZap = 0;
+
+            pedido.forEach(p => {
+                msg += `• ${p.name}%0A`;
+                totalZap += p.price;
+            });
+
+            msg += `%0A💰 Total: R$ ${totalZap.toFixed(2).replace(".", ",")}`;
+            
+            // Abre o link do WhatsApp
+            window.open(
+                "https://wa.me/5565999341529?text=" + msg,
+                "_blank"
+            );
+        }
+    </script>
+</body>
+</html>
